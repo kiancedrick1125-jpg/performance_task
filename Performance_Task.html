@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Invite</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    overflow: hidden;
+}
+
+/* 🌸 Flower Rain */
+.flower {
+    position: fixed;
+    font-size: 24px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 420px;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #e91e63;
+    font-size: 36px;
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+}
+
+.heart {
+    font-size: 40px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    position: relative;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #e91e63;
+    color: white;
+}
+
+.no {
+    background: #ddd;
+    position: absolute;
+}
+
+.message {
+    margin-top: 20px;
+    font-weight: 600;
+    color: #e91e63;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/tyKu0uZS86Q?autoplay=1&loop=1&playlist=tyKu0uZS86Q"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<!-- Card -->
+<div class="card">
+    <h1>Valentine's Invite 💌</h1>
+    <div class="heart">❤️</div>
+
+    <p>
+        Hi Love,<br><br>
+        This is <b>Kian</b> 💕<br><br>
+        Will you be my Valentine this year?<br>
+        Let’s make it a day full of flowers, laughs,  
+        and unforgettable memories 🌸
+    </p>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">Yes 💖</button>
+        <button class="no" id="noBtn">No 😢</button>
+    </div>
+
+    <div class="message" id="response"></div>
+</div>
+
+<script>
+/* 🌸 FLOWER RAIN */
+const flowers = ["🌸","🌹","🌺","🌷","💐","🌻"];
+
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.fontSize = (20 + Math.random()*30) + "px";
+    flower.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 10000);
+}
+
+setInterval(createFlower, 200);
+
+/* ❌ NO BUTTON MOVES ON CLICK */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+/* 🎊 CONFETTI ON YES */
+function sayYes() {
+    document.getElementById("response").style.display = "block";
+    document.getElementById("response").innerHTML =
+        "Yay! 🌸 Kian can’t wait for our Valentine’s date 💕";
+
+    for (let i = 0; i < 200; i++) {
+        let conf = document.createElement("div");
+        conf.style.position = "fixed";
+        conf.style.width = "8px";
+        conf.style.height = "8px";
+        conf.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.top = "-10px";
+        conf.style.opacity = 0.9;
+        conf.style.zIndex = 9999;
+        document.body.appendChild(conf);
+
+        conf.animate([
+            { transform: "translateY(0)" },
+            { transform: "translateY(100vh)" }
+        ], {
+            duration: 3000 + Math.random()*2000,
+            easing: "linear"
+        }).onfinish = () => conf.remove();
+    }
+}
+</script>
+
+</body>
+</html>
